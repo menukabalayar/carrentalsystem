@@ -1,4 +1,6 @@
 
+import 'package:carrentalsystem/pages/login_page.dart';
+import 'package:carrentalsystem/pages/signup_page.dart';
 import 'package:flutter/material.dart';
 import 'pages/splash_page.dart';
 

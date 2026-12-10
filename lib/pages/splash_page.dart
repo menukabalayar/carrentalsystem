@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import 'onboarding_page.dart';
 import 'login_page.dart';
 
@@ -26,10 +26,12 @@ class SplashPage extends StatelessWidget {
               const SizedBox(height: 55),
 
               // Car Logo
-              const Icon(
-                Icons.directions_car_filled,
-                size: 90,
-                color: Colors.black,
+              const Image(
+                image: AssetImage('lib/assets/drive_easy_car_logo.png'),
+                width: 170,
+                height: 64,
+                fit: BoxFit.contain,
+                filterQuality: FilterQuality.high,
               ),
 
               const SizedBox(height: 5),
@@ -48,9 +50,7 @@ class SplashPage extends StatelessWidget {
 
               // Bottom Buttons
               Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 22,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 22),
                 child: Column(
                   children: [
                     // Get Started Button
@@ -62,8 +62,7 @@ class SplashPage extends StatelessWidget {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) =>
-                                  const OnboardingPage(),
+                              builder: (context) => const OnboardingPage(),
                             ),
                           );
                         },
@@ -76,8 +75,7 @@ class SplashPage extends StatelessWidget {
                           ),
                         ),
                         child: Row(
-                          mainAxisAlignment:
-                              MainAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: const [
                             Text(
                               'Get Started',
@@ -87,10 +85,7 @@ class SplashPage extends StatelessWidget {
                               ),
                             ),
                             SizedBox(width: 75),
-                            Icon(
-                              Icons.arrow_circle_right_outlined,
-                              size: 17,
-                            ),
+                            Icon(Icons.arrow_circle_right_outlined, size: 17),
                           ],
                         ),
                       ),
@@ -107,8 +102,7 @@ class SplashPage extends StatelessWidget {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) =>
-                                  const LoginPage(),
+                              builder: (context) => const LoginPage(),
                             ),
                           );
                         },
