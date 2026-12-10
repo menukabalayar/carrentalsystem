@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class BrandLogo extends StatelessWidget {
@@ -8,10 +7,12 @@ class BrandLogo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const Icon(
-          Icons.directions_car_filled,
-          size: 90,
-          color: Colors.black,
+        const Image(
+          image: AssetImage('lib/assets/drive_easy_car_logo.png'),
+          width: 170,
+          height: 64,
+          fit: BoxFit.contain,
+          filterQuality: FilterQuality.high,
         ),
         const SizedBox(height: 5),
         const Text(
