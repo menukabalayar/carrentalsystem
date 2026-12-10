@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import '../widgets/brand_logo.dart';
 import 'signup_page.dart';
 import 'dashboard_page.dart';
@@ -40,8 +40,8 @@ class _LoginPageState extends State<LoginPage> {
             ? IconButton(
                 icon: Icon(
                   hidePassword
-                      ? Icons.visibility_off
-                      : Icons.visibility,
+                      ? Icons.visibility_off_outlined
+                      : Icons.visibility_outlined,
                 ),
                 onPressed: () {
                   setState(() {
@@ -81,7 +81,7 @@ class _LoginPageState extends State<LoginPage> {
 
               inputField(
                 hint: 'Password',
-                icon: Icons.lock_outline,
+                icon: Icons.lock,
                 controller: passwordController,
                 password: true,
               ),
@@ -119,7 +119,7 @@ class _LoginPageState extends State<LoginPage> {
                     }
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue,
+                    backgroundColor: const Color(0xFF1725FF),
                     foregroundColor: Colors.white,
                   ),
                   child: const Text(
@@ -137,9 +137,12 @@ class _LoginPageState extends State<LoginPage> {
 
               OutlinedButton.icon(
                 onPressed: () {},
-                icon: const Icon(
-                  Icons.g_mobiledata,
-                  size: 30,
+                icon: const Image(
+                  image: AssetImage('lib/assets/google_logo.png'),
+                  width: 24,
+                  height: 24,
+                  fit: BoxFit.contain,
+                  filterQuality: FilterQuality.high,
                 ),
                 label: const Text('Continue with Google'),
                 style: OutlinedButton.styleFrom(
@@ -151,7 +154,13 @@ class _LoginPageState extends State<LoginPage> {
 
               OutlinedButton.icon(
                 onPressed: () {},
-                icon: const Icon(Icons.apple, size: 25),
+                icon: const Image(
+                  image: AssetImage('lib/assets/apple_logo.png'),
+                  width: 25,
+                  height: 25,
+                  fit: BoxFit.contain,
+                  filterQuality: FilterQuality.high,
+                ),
                 label: const Text('Continue with Apple'),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(double.infinity, 48),

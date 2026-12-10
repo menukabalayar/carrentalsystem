@@ -56,3 +56,5 @@ flutter:
   assets:
     - lib/assets/splash_car.jpg
     - lib/assets/drive_easy_car_logo.png
+    - lib/assets/google_logo.png
+    - lib/assets/apple_logo.png
