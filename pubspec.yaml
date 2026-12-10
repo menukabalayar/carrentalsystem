@@ -58,3 +58,5 @@ flutter:
     - lib/assets/drive_easy_car_logo.png
     - lib/assets/google_logo.png
     - lib/assets/apple_logo.png
+    - lib/assets/car_toyota_corolla.png
+    - lib/assets/car_bmw_3_series.png

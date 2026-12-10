@@ -1,9 +1,6 @@
 
-import 'package:carrentalsystem/pages/login_page.dart';
-import 'package:carrentalsystem/pages/onboarding_page.dart';
-import 'package:carrentalsystem/pages/signup_page.dart';
+import 'package:carrentalsystem/pages/home_page.dart';
 import 'package:flutter/material.dart';
-import 'pages/splash_page.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -20,7 +17,7 @@ class MyApp extends StatelessWidget {
         ),
         scaffoldBackgroundColor: Colors.white,
       ),
-      home: const OnboardingPage(),
+      home: const DashboardPage(),
     );
   }
 }

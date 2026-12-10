@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../widgets/brand_logo.dart';
 import 'signup_page.dart';
-import 'dashboard_page.dart';
+import 'home_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});

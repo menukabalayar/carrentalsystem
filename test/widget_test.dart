@@ -13,29 +13,24 @@ import 'package:carrentalsystem/app.dart';
 import 'package:carrentalsystem/pages/signup_page.dart';
 
 void main() {
-  testWidgets('DriveEasy app starts on login', (WidgetTester tester) async {
-    final logo = await rootBundle.load('lib/assets/drive_easy_car_logo.png');
-    final googleLogo = await rootBundle.load('lib/assets/google_logo.png');
-    final appleLogo = await rootBundle.load('lib/assets/apple_logo.png');
+  testWidgets('Home page shows featured cars and navigation', (
+    WidgetTester tester,
+  ) async {
+    final hero = await rootBundle.load('lib/assets/splash_car.jpg');
+    final corolla = await rootBundle.load('lib/assets/car_toyota_corolla.png');
+    final bmw = await rootBundle.load('lib/assets/car_bmw_3_series.png');
     await tester.pumpWidget(const MyApp());
 
-    expect(logo.lengthInBytes, greaterThan(0));
-    expect(googleLogo.lengthInBytes, greaterThan(0));
-    expect(appleLogo.lengthInBytes, greaterThan(0));
-    expect(find.text('DriveEasy'), findsOneWidget);
-    expect(find.text('Continue with Google'), findsOneWidget);
-    expect(find.text('Continue with Apple'), findsOneWidget);
-    final imageAssets = tester
-        .widgetList<Image>(find.byType(Image))
-        .map((image) => image.image)
-        .whereType<AssetImage>()
-        .map((image) => image.assetName)
-        .toSet();
-    expect(
-      imageAssets,
-      containsAll(['lib/assets/google_logo.png', 'lib/assets/apple_logo.png']),
-    );
-    expect(find.text('Login'), findsOneWidget);
+    expect(hero.lengthInBytes, greaterThan(0));
+    expect(corolla.lengthInBytes, greaterThan(0));
+    expect(bmw.lengthInBytes, greaterThan(0));
+    expect(find.text('Homepage'), findsOneWidget);
+    expect(find.text('Drive Your\nDream Car'), findsOneWidget);
+    expect(find.text('Popular Cars'), findsOneWidget);
+    expect(find.text('Toyota Corolla'), findsOneWidget);
+    expect(find.text('BMW 3 Series'), findsOneWidget);
+    expect(find.text('Book Now'), findsOneWidget);
+    expect(find.text('Booking'), findsOneWidget);
   });
 
   testWidgets('Signup screen uses the splash car logo', (
