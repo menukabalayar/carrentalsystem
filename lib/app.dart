@@ -1,5 +1,4 @@
-
-import 'package:carrentalsystem/pages/home_page.dart';
+import 'package:carrentalsystem/pages/onboarding_page.dart';
 import 'package:flutter/material.dart';
 
 class MyApp extends StatelessWidget {
@@ -12,12 +11,10 @@ class MyApp extends StatelessWidget {
       title: 'DriveEasy',
       theme: ThemeData(
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.blue,
-        ),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         scaffoldBackgroundColor: Colors.white,
       ),
-      home: const DashboardPage(),
+      home: const OnboardingPage(),
     );
   }
 }

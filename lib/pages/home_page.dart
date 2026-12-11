@@ -138,7 +138,7 @@ class _DashboardPageState extends State<DashboardPage> {
         fit: StackFit.expand,
         children: [
           Image.asset(
-            'lib/assets/splash_car.jpg',
+            'assets/images/splash_car.jpg',
             fit: BoxFit.cover,
             alignment: Alignment.center,
           ),
@@ -275,13 +275,13 @@ class _DashboardPageState extends State<DashboardPage> {
           children: [
             _CarCard(
               width: cardWidth,
-              imagePath: 'lib/assets/car_toyota_corolla.png',
+              imagePath: 'assets/images/car_toyota_corolla.png',
               name: 'Toyota Corolla',
               price: '\$40/day',
             ),
             _CarCard(
               width: cardWidth,
-              imagePath: 'lib/assets/car_bmw_3_series.png',
+              imagePath: 'assets/images/car_bmw_3_series.png',
               name: 'BMW 3 Series',
               price: '\$70/day',
             ),

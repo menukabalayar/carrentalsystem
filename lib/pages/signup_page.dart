@@ -161,7 +161,7 @@ class _SignupPageState extends State<SignupPage> {
                 child: ElevatedButton(
                   onPressed: signUp,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue,
+                    backgroundColor: const Color(0xFF1725FF),
                     foregroundColor: Colors.white,
                   ),
                   child: const Text(

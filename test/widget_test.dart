@@ -16,14 +16,24 @@ void main() {
   testWidgets('Home page shows featured cars and navigation', (
     WidgetTester tester,
   ) async {
-    final hero = await rootBundle.load('lib/assets/splash_car.jpg');
-    final corolla = await rootBundle.load('lib/assets/car_toyota_corolla.png');
-    final bmw = await rootBundle.load('lib/assets/car_bmw_3_series.png');
+    final hero = await rootBundle.load('assets/images/splash_car.jpg');
+    final corolla = await rootBundle.load('assets/images/car_toyota_corolla.png');
+    final bmw = await rootBundle.load('assets/images/car_bmw_3_series.png');
     await tester.pumpWidget(const MyApp());
 
     expect(hero.lengthInBytes, greaterThan(0));
     expect(corolla.lengthInBytes, greaterThan(0));
     expect(bmw.lengthInBytes, greaterThan(0));
+
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+
+    final fields = find.byType(TextField);
+    await tester.enterText(fields.at(0), 'test@example.com');
+    await tester.enterText(fields.at(1), 'password123');
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+    await tester.pumpAndSettle();
+
     expect(find.text('Homepage'), findsOneWidget);
     expect(find.text('Drive Your\nDream Car'), findsOneWidget);
     expect(find.text('Popular Cars'), findsOneWidget);
@@ -42,7 +52,7 @@ void main() {
     final imageProvider = logo.image;
     expect(imageProvider, isA<AssetImage>());
     if (imageProvider is AssetImage) {
-      expect(imageProvider.assetName, 'lib/assets/drive_easy_car_logo.png');
+      expect(imageProvider.assetName, 'assets/images/drive_easy_car_logo.png');
     }
   });
 }

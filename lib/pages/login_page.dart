@@ -138,7 +138,7 @@ class _LoginPageState extends State<LoginPage> {
               OutlinedButton.icon(
                 onPressed: () {},
                 icon: const Image(
-                  image: AssetImage('lib/assets/google_logo.png'),
+                  image: AssetImage('assets/images/google_logo.png'),
                   width: 24,
                   height: 24,
                   fit: BoxFit.contain,
@@ -155,7 +155,7 @@ class _LoginPageState extends State<LoginPage> {
               OutlinedButton.icon(
                 onPressed: () {},
                 icon: const Image(
-                  image: AssetImage('lib/assets/apple_logo.png'),
+                  image: AssetImage('assets/images/apple_logo.png'),
                   width: 25,
                   height: 25,
                   fit: BoxFit.contain,
