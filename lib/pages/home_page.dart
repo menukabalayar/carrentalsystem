@@ -1,5 +1,9 @@
 import 'dart:math' as math;
 
+import 'package:carrentalsystem/pages/bottom_page/booking_page.dart';
+import 'package:carrentalsystem/pages/bottom_page/message_page.dart';
+import 'package:carrentalsystem/pages/bottom_page/profile_page.dart';
+import 'package:carrentalsystem/widgets/bottom_navbar.dart';
 import 'package:flutter/material.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -10,13 +14,7 @@ class DashboardPage extends StatefulWidget {
 }
 
 class _DashboardPageState extends State<DashboardPage> {
-  static const _navLabels = ['Home', 'Booking', 'Message', 'Profile'];
-  static const _navIcons = [
-    Icons.home_filled,
-    Icons.event_available_outlined,
-    Icons.chat_bubble_outline,
-    Icons.person,
-  ];
+  static const _pageTitles = ['Homepage', 'My Bookings', 'Messages', 'Profile'];
 
   int _selectedTab = 0;
 
@@ -33,12 +31,12 @@ class _DashboardPageState extends State<DashboardPage> {
       body: SafeArea(
         child: Column(
           children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(10, 4, 10, 5),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(10, 4, 10, 5),
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Homepage',
+                  _pageTitles[_selectedTab],
                   style: TextStyle(color: Color(0xFFB7B7B7), fontSize: 14),
                 ),
               ),
@@ -50,24 +48,22 @@ class _DashboardPageState extends State<DashboardPage> {
                   color: Colors.white,
                   child: Column(
                     children: [
-                      _buildHeader(),
+                      if (_selectedTab == 0) _buildHeader(),
                       Expanded(
-                        child: SingleChildScrollView(
-                          child: Column(
-                            children: [
-                              _buildHero(),
-                              const SizedBox(height: 21),
-                              _buildSearchField(),
-                              const SizedBox(height: 22),
-                              _buildPopularCarsHeader(),
-                              const SizedBox(height: 12),
-                              _buildCarCards(),
-                              const SizedBox(height: 16),
-                            ],
-                          ),
+                        child: IndexedStack(
+                          index: _selectedTab,
+                          children: [
+                            _buildHomeContent(),
+                            const BookingPage(),
+                            const MessagePage(),
+                            const ProfilePage(),
+                          ],
                         ),
                       ),
-                      _buildBottomNavigation(),
+                      BottomNavbar(
+                        selectedIndex: _selectedTab,
+                        onTap: _selectTab,
+                      ),
                     ],
                   ),
                 ),
@@ -75,6 +71,23 @@ class _DashboardPageState extends State<DashboardPage> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildHomeContent() {
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          _buildHero(),
+          const SizedBox(height: 21),
+          _buildSearchField(),
+          const SizedBox(height: 22),
+          _buildPopularCarsHeader(),
+          const SizedBox(height: 12),
+          _buildCarCards(),
+          const SizedBox(height: 16),
+        ],
       ),
     );
   }
@@ -138,7 +151,7 @@ class _DashboardPageState extends State<DashboardPage> {
         fit: StackFit.expand,
         children: [
           Image.asset(
-            'lib/assets/splash_car.jpg',
+            'assets/images/splash_car.jpg',
             fit: BoxFit.cover,
             alignment: Alignment.center,
           ),
@@ -275,50 +288,19 @@ class _DashboardPageState extends State<DashboardPage> {
           children: [
             _CarCard(
               width: cardWidth,
-              imagePath: 'lib/assets/car_toyota_corolla.png',
+              imagePath: 'assets/images/car_toyota_corolla.png',
               name: 'Toyota Corolla',
               price: '\$40/day',
             ),
             _CarCard(
               width: cardWidth,
-              imagePath: 'lib/assets/car_bmw_3_series.png',
+              imagePath: 'assets/images/car_bmw_3_series.png',
               name: 'BMW 3 Series',
               price: '\$70/day',
             ),
           ],
         );
       },
-    );
-  }
-
-  Widget _buildBottomNavigation() {
-    return SizedBox(
-      height: 76,
-      child: Row(
-        children: List.generate(_navLabels.length, (index) {
-          final selected = _selectedTab == index;
-          return Expanded(
-            child: InkWell(
-              onTap: () => _selectTab(index),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(_navIcons[index], size: 25, color: Colors.black),
-                  const SizedBox(height: 4),
-                  Text(
-                    _navLabels[index],
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontSize: 10,
-                      fontWeight: selected ? FontWeight.bold : FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
-        }),
-      ),
     );
   }
 }

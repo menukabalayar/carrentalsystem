@@ -1,7 +1,8 @@
 
 import 'package:flutter/material.dart';
+
 import '../widgets/brand_logo.dart';
-import 'home_page.dart';
+import 'login_page.dart';
 
 class SignupPage extends StatefulWidget {
   const SignupPage({super.key});
@@ -73,7 +74,7 @@ class _SignupPageState extends State<SignupPage> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => const DashboardPage(),
+          builder: (context) => const LoginPage(),
         ),
       );
     }
@@ -161,7 +162,7 @@ class _SignupPageState extends State<SignupPage> {
                 child: ElevatedButton(
                   onPressed: signUp,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue,
+                    backgroundColor: const Color(0xFF1725FF),
                     foregroundColor: Colors.white,
                   ),
                   child: const Text(

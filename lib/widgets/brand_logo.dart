@@ -8,7 +8,7 @@ class BrandLogo extends StatelessWidget {
     return Column(
       children: [
         const Image(
-          image: AssetImage('lib/assets/drive_easy_car_logo.png'),
+          image: AssetImage('assets/images/drive_easy_car_logo.png'),
           width: 170,
           height: 64,
           fit: BoxFit.contain,

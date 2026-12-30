@@ -15,7 +15,7 @@ class SplashPage extends StatelessWidget {
 
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('lib/assets/splash_car.jpg'),
+            image: AssetImage('assets/images/splash_car.jpg'),
             fit: BoxFit.cover,
           ),
         ),
@@ -27,7 +27,7 @@ class SplashPage extends StatelessWidget {
 
               // Car Logo
               const Image(
-                image: AssetImage('lib/assets/drive_easy_car_logo.png'),
+                image: AssetImage('assets/images/drive_easy_car_logo.png'),
                 width: 170,
                 height: 64,
                 fit: BoxFit.contain,

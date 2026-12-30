@@ -5,21 +5,22 @@
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
 
+import 'package:carrentalsystem/pages/home_page.dart';
+import 'package:carrentalsystem/pages/signup_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:carrentalsystem/app.dart';
-import 'package:carrentalsystem/pages/signup_page.dart';
 
 void main() {
   testWidgets('Home page shows featured cars and navigation', (
     WidgetTester tester,
   ) async {
-    final hero = await rootBundle.load('lib/assets/splash_car.jpg');
-    final corolla = await rootBundle.load('lib/assets/car_toyota_corolla.png');
-    final bmw = await rootBundle.load('lib/assets/car_bmw_3_series.png');
-    await tester.pumpWidget(const MyApp());
+    final hero = await rootBundle.load('assets/images/splash_car.jpg');
+    final corolla = await rootBundle.load(
+      'assets/images/car_toyota_corolla.png',
+    );
+    final bmw = await rootBundle.load('assets/images/car_bmw_3_series.png');
+    await tester.pumpWidget(const MaterialApp(home: DashboardPage()));
 
     expect(hero.lengthInBytes, greaterThan(0));
     expect(corolla.lengthInBytes, greaterThan(0));
@@ -30,7 +31,7 @@ void main() {
     expect(find.text('Toyota Corolla'), findsOneWidget);
     expect(find.text('BMW 3 Series'), findsOneWidget);
     expect(find.text('Book Now'), findsOneWidget);
-    expect(find.text('Booking'), findsOneWidget);
+    expect(find.text('Bookings'), findsOneWidget);
   });
 
   testWidgets('Signup screen uses the splash car logo', (
@@ -42,7 +43,7 @@ void main() {
     final imageProvider = logo.image;
     expect(imageProvider, isA<AssetImage>());
     if (imageProvider is AssetImage) {
-      expect(imageProvider.assetName, 'lib/assets/drive_easy_car_logo.png');
+      expect(imageProvider.assetName, 'assets/images/drive_easy_car_logo.png');
     }
   });
 }

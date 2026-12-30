@@ -1,13 +1,12 @@
-
 import 'package:flutter/material.dart';
+
 import 'login_page.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
 
   @override
-  State<OnboardingPage> createState() =>
-      _OnboardingPageState();
+  State<OnboardingPage> createState() => _OnboardingPageState();
 }
 
 class _OnboardingPageState extends State<OnboardingPage> {
@@ -18,18 +17,15 @@ class _OnboardingPageState extends State<OnboardingPage> {
   final List<Map<String, String>> pages = [
     {
       'title': 'Find Your Dream Car',
-      'description':
-          'Choose your favourite car from our wide collection.',
+      'description': 'Choose your favourite car from our wide collection.',
     },
     {
       'title': 'Easy Booking',
-      'description':
-          'Book your favourite car easily and quickly.',
+      'description': 'Book your favourite car easily and quickly.',
     },
     {
       'title': 'Enjoy Your Journey',
-      'description':
-          'Enjoy a comfortable and safe journey with DriveEasy.',
+      'description': 'Enjoy a comfortable and safe journey with DriveEasy.',
     },
   ];
 
@@ -42,9 +38,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
     } else {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(
-          builder: (context) => const LoginPage(),
-        ),
+        MaterialPageRoute(builder: (context) => const LoginPage()),
       );
     }
   }
@@ -67,9 +61,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 onPressed: () {
                   Navigator.pushReplacement(
                     context,
-                    MaterialPageRoute(
-                      builder: (context) => const LoginPage(),
-                    ),
+                    MaterialPageRoute(builder: (context) => const LoginPage()),
                   );
                 },
                 child: const Text('Skip'),
@@ -134,9 +126,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   height: 9,
                   width: currentPage == index ? 25 : 9,
                   decoration: BoxDecoration(
-                    color: currentPage == index
-                        ? Colors.blue
-                        : Colors.grey,
+                    color: currentPage == index ? Colors.blue : Colors.grey,
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
@@ -154,9 +144,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     backgroundColor: Colors.blue,
                     foregroundColor: Colors.white,
                   ),
-                  child: Text(
-                    currentPage == 2 ? 'Get Started' : 'Next',
-                  ),
+                  child: Text(currentPage == 2 ? 'Get Started' : 'Next'),
                 ),
               ),
             ),

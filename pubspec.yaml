@@ -34,6 +34,7 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:
@@ -54,9 +55,9 @@ flutter:
   uses-material-design: true
 
   assets:
-    - lib/assets/splash_car.jpg
-    - lib/assets/drive_easy_car_logo.png
-    - lib/assets/google_logo.png
-    - lib/assets/apple_logo.png
-    - lib/assets/car_toyota_corolla.png
-    - lib/assets/car_bmw_3_series.png
+    - assets/images/splash_car.jpg
+    - assets/images/drive_easy_car_logo.png
+    - assets/images/google_logo.png
+    - assets/images/apple_logo.png
+    - assets/images/car_toyota_corolla.png
+    - assets/images/car_bmw_3_series.png
